@@ -1,0 +1,34 @@
+{
+  "remoteDefinitionId" : null,
+  "contributors" : [
+
+  ],
+  "entry" : "index.tsx",
+  "intentInputTypes" : [
+
+  ],
+  "permissions" : null,
+  "author" : null,
+  "remoteResource" : null,
+  "iconImage" : null,
+  "runInApp" : true,
+  "color" : "#B64D32",
+  "description" : "A privacy-minded native mail client for NodeSeek Mail public API.",
+  "name" : "邮一下",
+  "icon" : "envelope.fill",
+  "version" : "1.0.0",
+  "localizedDescriptions" : {
+    "zh" : "基于 NodeSeek Mail 公开 API 的原生邮件客户端。"
+  },
+  "localizedNames" : {
+    "de" : "",
+    "it" : "",
+    "ja" : "",
+    "pt" : "",
+    "es" : "",
+    "zh" : "",
+    "en" : "",
+    "fr" : "",
+    "ru" : ""
+  }
+}

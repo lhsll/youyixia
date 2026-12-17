@@ -1,0 +1,49 @@
+{
+  "feature": "mail-chat-history-archive-trash-search",
+  "date": "2026-12-07",
+  "offlineSuites": [
+    { "file": "qa-mail-chat-tests.ts", "passed": 80 },
+    { "file": "qa-mail-chat-source-tests.ts", "passed": 59 },
+    { "file": "qa-mail-chat-folders-tests.ts", "passed": 81 },
+    { "file": "qa-mail-chat-ui-guards.js", "passed": 32, "nativeTouchTests": false },
+    { "file": "qa-imap-list-tests.ts", "passed": 54 },
+    { "file": "qa-imap-incremental-tests.ts", "passed": 133 },
+    { "file": "qa-microsoft-tests.ts", "passed": 59 },
+    { "file": "qa-junk-scan-tests.ts", "passed": 42 },
+    { "file": "qa-seek-archive-folder-tests.ts", "passed": 245 },
+    { "file": "qa-mail-language-assistant-tests.ts", "passed": 379 }
+  ],
+  "passed": 1164,
+  "counting": "Final passing run once per suite; assertions are not independent end-user scenarios.",
+  "typecheck": {
+    "originalProject": "blocked by existing postal-mime shared package directory read permission",
+    "fullProjectPassed": false,
+    "byteIdenticalDependencyClosureFiles": 80,
+    "diagnostics": 0,
+    "artifactDirectory": "Documents/scripting-agent/workspace/seek-mail-chat-search-20261207/",
+    "manifest": "typecheck-manifest.json"
+  },
+  "nativePreviews": {
+    "lightEmpty": "mounted",
+    "darkFilledXxxLarge": "mounted; repeated after final copy change",
+    "screenshot": "one light preview capture returned an indirect description; not complete visual verification",
+    "realKeyboardTested": false,
+    "nativeTouchTested": false,
+    "voiceOverTested": false
+  },
+  "realModelCalls": 0,
+  "realMailReads": 0,
+  "productionConfigurationWrites": 0,
+  "mailboxMutations": 0,
+  "liveEndToEndTested": false,
+  "limits": { "candidateAccounts": 6, "pagesPerLocationRecent": 1, "pagesPerLocationHistory": 3, "totalPages": 24, "remoteHeaders": 1600, "localHeaders": 400, "references": 8, "bodies": 4, "bodyCharacters": 4000, "coverageNotes": 16 },
+  "caveats": [
+    "Three-location mode is inbox/archive/trash only, not every folder.",
+    "Gmail All Mail is not archived-only and may duplicate inbox results.",
+    "Microsoft remote search is subject-only.",
+    "History is a bounded scan, not a complete date-filtered index.",
+    "Native best-effort cache can return empty for disabled, unavailable or genuinely empty data; exact cause is not observable here.",
+    "Seek cached rows are excluded because system-folder position cannot be verified from folderId alone.",
+    "Independent review verified coverage/provider follow-up, but returned stale source snapshots; final source checks rely on main-thread saved code, executed tests and byte-identical typecheck."
+  ]
+}

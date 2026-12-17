@@ -1,0 +1,12 @@
+# Local secrets and machine-specific configuration
+*.local.ts
+
+# Scripting build/cache output
+.build/
+node_modules/
+*.log
+.DS_Store
+
+# Local QA evidence and screenshots
+*.evidence.json
+qa-output/

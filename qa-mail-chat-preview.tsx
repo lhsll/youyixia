@@ -1,0 +1,13 @@
+import { VStack, Navigation } from 'scripting'
+import { MailChatReader } from './mail-chat-reader'
+import { MailChatAssistant } from './mail-chat-ui'
+import { mailChatReference, MAIL_CHAT_PLAN_SYSTEM } from './mail-chat-core'
+import type { MailChatPort } from './mail-chat-runtime'
+import type { UnifiedMail } from './aggregate-inbox'
+export const fixture: UnifiedMail = { key: 'synthetic-chat-source', sourceId: 'external:synthetic', sourceKind: 'external', accountId: 'synthetic', provider: 'imap', accountLabel: '合成示例邮箱', folderId: 'inbox', folderLabel: '归档（合成）', messageId: 'synthetic', fromName: 'Rovo Cam 示例团队', fromAddress: 'demo@example.test', subject: 'Rovo Cam · 终生会员兑换说明（合成）', receivedAt: '2026-12-07T09:00:00+08:00', isRead: false, isFlagged: false, snippet: '仅用于离线测试的会员说明，不是真实邮件。' }
+export const body = '这是一封合成邮件。示例兑换码为 DEMO-ONLY，不可用于真实兑换。请于周五前核对团队反馈。\n\n' + '这是超过 AI 摘录长度的完整历史邮件段落，仅用于离线验证。返回后仍保留当前对话。\n\n'.repeat(110) + '完整邮件末尾：FULL-BODY-END（离线合成）'
+export const fullContent = { mail: { ...fixture, toAddress: 'synthetic@example.test', bodyText: body, bodyHtml: '<h2>完整历史邮件（离线合成）</h2>' + body.split('\n\n').map(text => '<p>' + text + '</p>').join('') }, plainText: body }
+const port: MailChatPort = { scope: '合成示例邮箱', request: async (system) => system === MAIL_CHAT_PLAN_SYSTEM ? JSON.stringify({ query: '', filter: 'all', intent: 'question', folder: 'archive', depth: 'history' }) : '这是离线合成回答：示例兑换码为 DEMO-ONLY，不可用于真实兑换。[1]\n\n本次没有连接邮箱或 AI 服务。', lookup: async () => ({ items: [fixture], notes: ['离线合成数据，不读取 Keychain、邮件、网络或真实模型。'] }), read: async () => body }
+export default function MailChatPreview({ appearance = 'light', filled = false, large = false, action = false }: { appearance?: 'light' | 'dark'; filled?: boolean; large?: boolean; action?: boolean }) {
+  return <VStack dynamicTypeSize={large ? 'xxxLarge' : 'large'} frame={{ maxWidth: 'infinity', maxHeight: 'infinity' }}><MailChatAssistant appearance={appearance} preview previewPort={port} onAction={async () => ({ text: '离线示例：已模拟处理，没有修改真实邮件。', consumed: true, invalidateReferences: true })} onOpenMail={(reference, current) => Navigation.present(<MailChatReader reference={reference} current={current} appearance={appearance} preview read={async () => fullContent} />)} previewTurns={filled || action ? [{ id: 1, role: 'user', text: 'Rovo Cam 的终生会员兑换码是什么？' }, { id: 2, role: 'assistant', text: '这是合成示例：兑换码为 DEMO-ONLY，不可用于真实兑换。[1]', references: [mailChatReference(fixture, body)], notes: ['离线合成数据，未连接邮箱或模型。'], ...(action ? { action: { kind: 'markRead' as const, references: [mailChatReference(fixture)] } } : {}) }] : []} /></VStack>
+}

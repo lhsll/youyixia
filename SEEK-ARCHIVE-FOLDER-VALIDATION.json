@@ -1,0 +1,91 @@
+{
+  "feature": "Seek custom Chinese archive folder and confirmed swipe delete",
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "status": "offline-and-synthetic-native-closeout-complete; live-provider-e2e-unverified",
+  "scope": "Aggregate inbox shared right-swipe/context/detail action chain only",
+  "userSelectedBehavior": {
+    "rightSwipe": "External provider archive; Seek custom folder named 归档",
+    "missingSeekFolder": "Confirm create-and-archive first; cancellation retains row without success",
+    "leftSwipe": "Existing deletion confirmation; Seek retains two confirmations",
+    "notEquivalentTo": "Seek server status=archived or archiveCount",
+    "readOrStarWritesByArchive": false
+  },
+  "continuationProductionLogicChanged": false,
+  "continuationAddedQA": ["qa-seek-archive-http-tests.ts", "qa-seek-archive-ui-guards.js"],
+  "offlineRuntime": {
+    "suiteCount": 9,
+    "assertions": 735,
+    "repeatedRunsNotAccumulated": true,
+    "suites": [
+      {"file": "qa-inbox-actions-tests.ts", "assertions": 63, "passed": true, "job": "4591B7D9-2B7D-4434-9012-C35A8165FBCD"},
+      {"file": "qa-action-activity-tests.ts", "assertions": 100, "passed": true, "job": "D3724104-A50E-4745-98AA-7D3421D60389"},
+      {"file": "qa-swipe-feedback-tests.ts", "assertions": 38, "passed": true, "job": "5CC42DA4-9240-4382-B860-936E219FCBC8"},
+      {"file": "qa-spark-ui-tests.ts", "assertions": 71, "passed": true, "job": "CD9BD1AA-6712-4586-8C1C-E347B5713EE2"},
+      {"file": "qa-interaction-latency-tests.ts", "assertions": 16, "passed": true, "job": "1D22AF39-184F-463E-930B-9C8E8A576ECC"},
+      {"file": "qa-junk-ui-guards.js", "assertions": 39, "passed": true, "job": "B10529F3-1309-4E68-8E68-31D38936B76A"},
+      {"file": "qa-seek-archive-folder-tests.ts", "assertions": 245, "passed": true, "job": "1A7B6F38-A583-441D-952E-02712907988B", "injectedPortCalls": 326},
+      {"file": "qa-seek-archive-http-tests.ts", "assertions": 57, "passed": true, "job": "9EFD1B56-1019-4C44-8523-392B6B565385", "injectedHttpCalls": 13},
+      {"file": "qa-seek-archive-ui-guards.js", "assertions": 106, "scenarios": 8, "passed": true, "job": "65705762-5FA3-48DC-9C70-77FAC0404305"}
+    ],
+    "realMailboxNetworkRequests": 0,
+    "realMailboxMutations": 0,
+    "keychainAccesses": 0,
+    "persistentUserStorageAccesses": 0
+  },
+  "staticSourceContracts": {
+    "suiteCount": 5,
+    "checks": 201,
+    "suites": [
+      {"file": "qa-seek-archive-contracts.py", "checks": 28, "passed": true, "job": "AD63EA97-CC9C-4DD7-8A3B-B628EE7FCB08"},
+      {"file": "qa-action-ui-contracts.py", "checks": 21, "passed": true, "job": "6D105431-CDC5-4245-ADAD-08BC74DF1E44"},
+      {"file": "qa-swipe-feedback-contracts.py", "checks": 29, "passed": true, "job": "6C67107E-1092-4FCD-8349-49C9957B907C"},
+      {"file": "qa-source-retry-ui-contracts.py", "checks": 109, "passed": true, "job": "35773D3E-7145-48D2-BF53-D8286AF2DD91"},
+      {"file": "qa-interaction-latency-contracts.py", "checks": 14, "passed": true, "job": "0BE9C913-3C60-4F71-BD54-335CCDA80DDA"}
+    ],
+    "classification": "Read-only source assertions, not native touch or live mailbox IO"
+  },
+  "typecheck": {
+    "originalProject": "blocked reading shared .npm-store/postal-mime/4.2.1; not claimed passed",
+    "verbatimTSAndTSXSourceCount": 152,
+    "fullProjectMirrorDiagnostics": 0,
+    "fileFilterUsed": false,
+    "omittedMetadata": ["package.json", "package-lock.scripting.json"],
+    "excludedTSOrTSXSourceFiles": [],
+    "javascriptGuardsVerifiedSeparatelyByNode": true,
+    "mirrorExecuted": false,
+    "sourceSha256": "a26c288ba61ecf370c2eabe68520d2619998c193faaf8efa49d82ae1f72c75eb",
+    "archive": "typecheck-source.final",
+    "beforeContinuationMirror": "typecheck-source.before-continuation",
+    "staleMirrorWasNotCountedAsFinalEvidence": true
+  },
+  "syntheticNativeInteraction": {
+    "screenPoints": {"width": 440, "height": 956},
+    "gesturesWereActuallyExecuted": true,
+    "frontmostSyntheticSubjectVerifiedBeforeEverySwipe": true,
+    "hardCodedPreviewOnly": true,
+    "appearances": [
+      {"appearance": "light", "passed": true, "checks": 20, "job": "84E65264-4101-44AC-A1B1-9653E483D770", "evidence": "native-light-result.json", "rawAX": "shell job output"},
+      {"appearance": "dark", "passed": true, "checks": 20, "job": "2B905F51-66B8-4EEB-B6D2-932DB5F29569", "evidence": "native-dark-observations.json", "rawAX": "saved file"}
+    ],
+    "providerGateInvoked": false,
+    "realMailboxMutations": 0,
+    "phoneAutomationLocalDeveloperTunnelUsed": true,
+    "userDisplayPreferenceReadCountsNotInstrumented": true,
+    "pixelScreenshotOrFPSClaimed": false,
+    "fullDynamicTypeDeviceMatrixClaimed": false,
+    "dedicatedVerticalScrollStressClaimed": false,
+    "archive": "native-qa-project.final"
+  },
+  "isolationBoundaries": [
+    "HTTP QA executes real request() with in-memory responses, normalizers, selector and local input guards; listFolders/createFolder/moveMailToFolder request branches are hardwired to getKey/default fetch and were NOT executed offline.",
+    "UI handler QA executes extracted production handlers/helpers/activity/capability/key with only listed TS annotations removed. Dialog, gate, refs and state are fake. Real gate/resolver internals are covered separately, not one combined e2e run.",
+    "UI handler QA does not cover updated/read results or the old-scope late-success branch. Native preview simulates successful creation/removal, not server writes.",
+    "Strict numeric IDs and direct Folder acknowledgement follow the current contract; actual server wrappers or numeric strings have not been sampled and will stop safely rather than be guessed compatible.",
+    "Creation uncertainty is in-memory only; restarting can lose the barrier. A successful unique relist clears resolver uncertainty but not the original mail's owner gate lock.",
+    "No server unique-name or atomic compare-and-move guarantee; cross-client timing windows remain.",
+    "No true account reads, API key reads, folder creation, mail move/delete/flag operations, or real-provider e2e in this closeout."
+  ],
+  "evidenceDirectory": "/path/to/workspace/seek-mail-archive-folder-20261207",
+  "temporaryProjectsMovedOutOfScripts": ["Seek Mail Archive Folder Typecheck 20261207", "Seek Mail Archive Native QA Closeout 20261207"]
+}

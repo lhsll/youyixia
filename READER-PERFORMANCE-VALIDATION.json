@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-06",
+  "phase": "offline-verified-no-native-screenshot",
+  "changes": {
+    "pollingRemoved": true,
+    "observerDriven": true,
+    "boundedBackoff": true,
+    "hardDeadlineMs": 12000,
+    "controllerPerMountedRichBody": true,
+    "crossMessageReuseOrPrewarm": false,
+    "plainEquivalentSkipsWebView": true,
+    "readmeSynced": true
+  },
+  "runtimeSuites": {
+    "reader-performance": 14,
+    "reader-display-fix": 81,
+    "reading-upgrade": 65,
+    "rich-layout": 59,
+    "reader-interaction-layout": 15,
+    "render-persistence": 11
+  },
+  "importSmoke": {
+    "spark-interaction-import": true
+  },
+  "staticSuites": {
+    "reader-performance-source-contracts": 10,
+    "reader-layout-lifecycle-contracts": 6,
+    "reader-navigation-source-contracts": 55,
+    "reader-error-contracts": 35
+  },
+  "typecheck": {
+    "originalProject": "blocked by .npm-store/postal-mime/4.2.1 permission",
+    "temporaryMirrorWithoutNpmMetadata": true,
+    "changedFilesDiagnostics": 0,
+    "unrelatedMirrorDiagnostics": 11,
+    "unrelatedFiles": ["external-imap.ts", "external-mime.ts", "qa-cache-wal-tests.ts"],
+    "temporaryMirrorDeleted": true
+  },
+  "renderedApp": false,
+  "nativeInteraction": false,
+  "liveNetworkRequests": 0,
+  "liveImageRequests": 0,
+  "productionKeychainAccesses": 0,
+  "productionDatabaseAccesses": 0,
+  "modelCalls": 0,
+  "pending": [
+    "native bridge-call counter or instrumented WebView run",
+    "native screenshot/interaction regression for observer-driven height changes",
+    "cross-message reuse/prewarm design with generation and ownership isolation"
+  ]
+}

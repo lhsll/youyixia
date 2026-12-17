@@ -1,0 +1,57 @@
+{
+  "feature": "mail-language-scripting-ai",
+  "date": "2026-12-07",
+  "offlineRuntimeSuites": [
+    { "file": "qa-mail-language-tests.ts", "assertions": 205 },
+    { "file": "qa-mail-language-service-tests.ts", "assertions": 211 },
+    { "file": "qa-mail-language-runtime-tests.ts", "assertions": 19 },
+    { "file": "qa-mail-language-speech-tests.ts", "assertions": 18 },
+    { "file": "qa-mail-language-assistant-tests.ts", "assertions": 379 },
+    { "file": "qa-mail-language-ui-guards.js", "assertions": 37 },
+    { "file": "qa-mail-language-identity-guards.js", "assertions": 11 },
+    { "file": "qa-mail-language-settings-guards.js", "assertions": 32 }
+  ],
+  "offlineRuntimeAssertionsTotal": 912,
+  "sourceContracts": { "file": "qa-mail-language-contracts.py", "checks": 78 },
+  "liveValidation": {
+    "file": "qa-mail-language-ai-live.ts",
+    "requests": 1,
+    "success": true,
+    "connection": "scripting",
+    "configuredAccountCount": 2,
+    "configuredModelCount": 12,
+    "selectedFrom": "first configured Scripting account default, no feature configuration saved",
+    "model": "cn:deepseek-v4.1-flash",
+    "payload": "fixed synthetic connection test only",
+    "requiredOutput": "OK",
+    "mailReads": 0,
+    "configurationWrites": 0,
+    "fallbackRequests": 0
+  },
+  "typecheck": {
+    "originalProject": "blocked: shared postal-mime/4.2.1 read permission",
+    "isolatedMirrorProductionFiles": 9,
+    "isolatedMirrorNewTestEntrypoints": 2,
+    "isolatedMirrorDiagnostics": 0,
+    "productionMirrorByteIdentical": true,
+    "integrityScript": "qa-mail-language-ai-manifest.py",
+    "archive": "Documents/scripting-agent/workspace/seek-mail-language-ai-20261207/typecheck-source/",
+    "equivalentToFullOriginalProject": false
+  },
+  "nativePreviewMounts": [
+    "synthetic settings light",
+    "synthetic settings dark xxxLarge",
+    "synthetic writing dark"
+  ],
+  "notTested": [
+    "actual mail text sent to a model",
+    "production configuration save/delete and cross-restart Keychain lifecycle",
+    "all configured models and long inputs",
+    "real custom endpoint",
+    "real native cancellation propagation",
+    "full native touch, VoiceOver and pixel acceptance"
+  ],
+  "noNewResultPersistence": true,
+  "noAutomaticProviderOrModelFallback": true,
+  "noAutomaticRetry": true
+}

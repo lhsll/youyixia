@@ -1,0 +1,46 @@
+{
+  "suite": "bimi-adversarial-offline",
+  "artifactKind": "historical parallel-review snapshot",
+  "supersededBy": "BIMI-VALIDATION.json",
+  "finalRecheck": {"assertions":484,"failures":0,"gaps":[],"job":"6E055026-5D1D-439A-9FC2-EE34F6A51AC6"},
+  "date": "2026-12-07T13:15:00+08:00",
+  "command": "scripting-ts run qa-bimi-adversarial-tests.ts",
+  "files": ["mail-bimi-core.ts", "mail-bimi-svg.ts"],
+  "passed": 480,
+  "failed": 0,
+  "gaps": 4,
+  "networkRequests": 0,
+  "keychainAccesses": 0,
+  "persistentStorageAccesses": 0,
+  "gapDetails": [
+    "leading whitespace before the first quoted TXT string is not normalized",
+    "authority-only record (v=BIMI1; a=https://... without l=) is reported invalid rather than unsupported",
+    "numeric TC flag (1) is accepted instead of treated as truncated",
+    "DNS TXT with an uppercase tag name V= is not recognized as BIMI"
+  ],
+  "fixedAndVerified": [
+    "logo URL host is rebuilt lowercase; uppercase host canonicalization is now a hard assertion",
+    "IPv4 and IPv6 address whitespace is rejected by publicBimiAddress",
+    "fill/stroke may only reference gradients and clip-path may only reference clipPath",
+    "shapes only inside defs/clipPath/gradients no longer count as visible geometry",
+    "percent viewBox is rejected",
+    "compact path decimals (.5.5) are accepted by the restricted tokenizer (hard assertion; no longer a gap)"
+  ],
+  "staticFindings": {
+    "privacy": [
+      "BIMI auto-discovery defaults to enabled when Storage has no value; first run has no explicit consent.",
+      "Inbox list accessibilityLabel marks the BIMI logo as unverified and the reader shows the exact from address plus a visible unverified label; the visual list still has no visible caption."
+    ],
+    "serviceHardening": [
+      "readBimiText does not explicitly reject response.redirected === true.",
+      "RequestInit has no credentials/cache option, so the No cookies comment is not enforceable in code.",
+      "A/AAAA preflight and logo fetch use separate resolutions; DNS rebinding window remains (HTTPS certificate validation limits impact).",
+      "BimiLogoImage trusts result.svg; re-sanitize or use a branded type."
+    ]
+  },
+  "scopeNotes": [
+    "Pure functions only. No BimiResolver integration, fetch, DNS, Keychain, Storage, disk cache or native UI.",
+    "No full-project diagnostics were run.",
+    "URL host-case behavior was measured with scripting-ts eval: new URL('HTTPS://CDN.EXAMPLE.COM/Logo.SVG').hostname === 'CDN.EXAMPLE.COM'."
+  ]
+}

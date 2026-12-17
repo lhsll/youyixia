@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-29",
+  "scope": "IMAP bounded safe-read timeout retry",
+  "suites": [
+    {
+      "file": "qa-mail-retry-tests.ts",
+      "passed": 43
+    },
+    {
+      "file": "qa-mail-retry-service-tests.ts",
+      "passed": 26
+    },
+    {
+      "file": "qa-mail-connection-tests.ts",
+      "passed": 58
+    },
+    {
+      "file": "qa-imap-budget-tests.ts",
+      "passed": 18
+    },
+    {
+      "file": "qa-imap-literal-tests.ts",
+      "passed": 16
+    },
+    {
+      "file": "qa-smtp-budget-tests.ts",
+      "passed": 14
+    },
+    {
+      "file": "qa-external-tests.ts",
+      "passed": 89
+    },
+    {
+      "file": "qa-gmail-verify-once-tests.ts",
+      "passed": 13
+    },
+    {
+      "file": "qa-gmail-offline-tests.ts",
+      "passed": 19
+    },
+    {
+      "file": "qa-special-move-tests.ts",
+      "passed": 95
+    },
+    {
+      "file": "qa-cache-service-tests.ts",
+      "passed": 13
+    },
+    {
+      "file": "qa-sync-protocol-tests.ts",
+      "passed": 47
+    },
+    {
+      "file": "qa-keychain-compat-tests.ts",
+      "passed": 38
+    },
+    {
+      "file": "qa-unified-inbox-tests.ts",
+      "passed": 14
+    },
+    {
+      "file": "qa-attachment-export-tests.ts",
+      "passed": 41
+    },
+    {
+      "file": "qa-microsoft-tests.ts",
+      "passed": 59
+    }
+  ],
+  "suiteCount": 16,
+  "passed": 603,
+  "uiImportSmoke": {
+    "loaded": true,
+    "visualAcceptance": false
+  },
+  "realIO": {
+    "network": 0,
+    "keychain": 0,
+    "storage": 0,
+    "smtp": 0,
+    "productionCacheDatabases": 0,
+    "filesPanels": 0
+  },
+  "typecheck": {
+    "originalProject": "blocked_by_npm_store_permission",
+    "mirrorDiagnostics": 0,
+    "sourceCount": 111,
+    "differences": [],
+    "sha256": "308d7a5261ef5681f4a0f73bf01c376e6240bb5c7f7ab8b675eefcc6c1044099",
+    "mirrorExecuted": false,
+    "mirrorMovedToWorkspace": "/path/to/workspace/example-workspace/seek-mail-retry-typecheck-source-20261129",
+    "omittedManifests": [
+      "package.json",
+      "package-lock.scripting.json"
+    ]
+  },
+  "liveGmailRetested": false,
+  "retryPolicy": {
+    "maxAttempts": 3,
+    "delaysMs": [
+      1000,
+      2000
+    ],
+    "writesReplayed": false,
+    "ambiguousLoginReplayed": false,
+    "singleShotQaUnchanged": true,
+    "absoluteReadCapReplayed": false,
+    "inFlightSocketAbort": false
+  }
+}

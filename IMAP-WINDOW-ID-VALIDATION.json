@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "scope": "bounded IMAP window sync, RFC2971 ID, Unsafe Login auth classification, transientRead classification",
+  "runtime": [
+    {"file": "qa-imap-incremental-tests.ts", "passed": 103, "job_id": "DD76559D-187B-4575-B79E-C64159B46460"},
+    {"file": "qa-sync-protocol-tests.ts", "passed": 55, "job_id": "CCDE1210-16E7-499A-A66C-38C8F6076B9A"},
+    {"file": "qa-imap-id-tests.ts", "passed": 23, "job_id": "F608ECFE-7304-4FDA-B722-73ACA2F39DF2"},
+    {"file": "qa-imap-transient-tests.ts", "passed": 26, "job_id": "289A4DE1-1293-4170-8696-5B68BAB79E25"},
+    {"file": "qa-imap-junk-budget-tests.ts", "passed": 25, "job_id": "148CEAD3-4469-42ED-9797-11A60CF295E4"},
+    {"file": "qa-imap-session-tests.ts", "passed": 50, "job_id": "26466E52-7F6F-4A36-AA51-458C6A73C8D6"},
+    {"file": "qa-imap-budget-tests.ts", "passed": 18, "job_id": "979FC6F4-6834-4BDE-9BFF-8B7E81615ED4"},
+    {"file": "qa-imap-literal-tests.ts", "passed": 16, "job_id": "C88BE4A2-A6B6-45A9-8271-7E894A737274"},
+    {"file": "qa-imap-compatibility-tests.ts", "passed": 69, "job_id": "EED5D9DA-4217-4C00-97E5-9AF39077CA2F"},
+    {"file": "qa-external-tests.ts", "passed": 89, "job_id": "2B737AFF-EA2C-4BDF-9F44-87752819D3F7"},
+    {"file": "qa-mail-retry-tests.ts", "passed": 43, "job_id": "0A209E0B-6D9F-4BC2-8351-7DB53083358A"},
+    {"file": "qa-imap-bodystructure-tests.ts", "passed": 22, "job_id": "76C5298F-5BBE-4FF1-AC3A-CBEBD0537604", "note": "run earlier this round; unaffected by later classification-only edits"},
+    {"file": "qa-encrypted-cache-tests.ts", "passed": 30, "job_id": "AA785CDB-8063-4E08-9C5E-AFF68F51070E"},
+    {"file": "qa-cache-service-tests.ts", "passed": 14, "job_id": "975725D4-8B85-487F-80A1-86123B7AEC58"},
+    {"file": "qa-mail-retry-service-tests.ts", "passed": 26, "job_id": "128654EC-1A61-49EA-B76B-A0D4A5A7D5A2"},
+    {"file": "qa-cache-isolation-tests.ts", "passed": 42, "job_id": "8D07B11A-A7B4-4385-9549-177073CD011C"},
+    {"file": "qa-cache-performance-audit-tests.ts", "passed": 121, "job_id": "7BBE6116-AA3E-42E9-80F7-D89CF9437CD3"}
+  ],
+  "typecheck": {
+    "method": "verbatim TS/TSX mirror under Documents/scripts without package.json/lock; no file_path filter",
+    "files": 146,
+    "diagnostics": 0,
+    "excluded": "qa-provider-presets-tests.ts (main-agent in-progress file with an unrelated await outside async)"
+  },
+  "network": {"liveNetworkRequests": 0, "realKeychainReads": 0, "realStorageWrites": 0},
+  "key_behaviors": [
+    "cold/legacy/no-CONDSTORE first page uses EXAMINE EXISTS + one bounded sequence FETCH, never SEARCH ALL",
+    "window cursor re-anchors on delivered UIDs; EXPUNGE causes overlap, not gaps; checkpoint written only on completion",
+    "window checkpoint keeps the snapshot-start MODSEQ so mid-backfill flags are caught by the next delta",
+    "new-UID discovery bounded by max-UID probe + 10k UID value span; larger bursts fall back to the window",
+    "flag changes scanned with descending sequence spans and CHANGEDSINCE, no batch truncation",
+    "deletion reconciliation only checks explicit known IDs in small UID FETCH batches; unchecked IDs are never reported",
+    "Unsafe Login on LOGIN or EXAMINE/SELECT is auth and is not retried",
+    "RFC2971 ID has fixed name/version/vendor only; tagged NO/BAD ignored, malformed/network/timeout propagate",
+    "ExternalFolder \\Junk maps to specialUse:'junk'; Trash/All never do",
+    "transientRead true only for explicit transient read failures; MailTimeoutError unchanged",
+    "getForJunk uses EXAMINE + BODYSTRUCTURE + <=128KiB text, never full MIME/attachments; unsafe/oversize returns null; lying literal throws too-large before reading"
+  ]
+}

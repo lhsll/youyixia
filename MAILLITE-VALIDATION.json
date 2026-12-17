@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "status": "offline-closeout-complete-with-explicit-validation-limits",
+  "source": {
+    "tsTsxFileCount": 137,
+    "aggregateSha256": "2eab0660164c469ef6ea3b7e26c7162675611c855ed02f082be1ee47e7bea764",
+    "algorithm": "Sorted relative POSIX source paths; concatenate UTF-8 path + NUL + 32 raw SHA256 digest bytes + LF; then SHA256.",
+    "manifest": "Documents/scripting-agent/workspace/seek-mail-maillite-20261206/source-manifest.json",
+    "jsHarnessIncludedInTsMirror": false
+  },
+  "upstream": {
+    "repository": "https://github.com/jzPPP3333/MailLite",
+    "reviewedSnapshotFromPriorSession": "4a6dbe70667f204e9fd1fb128e604e848465259e",
+    "refetchedOrExecutedInContinuation": false,
+    "licenseNotice": "THIRD-PARTY-NOTICES.md"
+  },
+  "continuationProductionFilesChanged": ["mail-reader-smart-actions.tsx", "mail-smart-actions.ts"],
+  "runtimeSuites": [
+    {"file": "qa-smart-actions-tests.ts", "runner": "scripting-ts run", "jobId": "DDA71E2F-6BDC-4361-88D4-16DC1D3BD068", "passed": true, "assertions": 143, "classification": "pure extraction and in-memory copy/open ports", "realNetworkRequests": 0, "realKeychainAccesses": 0, "realStorageAccesses": 0, "realClipboardAccesses": 0, "realBrowserLaunches": 0},
+    {"file": "qa-smart-actions-ui-guards.js", "runner": "node", "jobId": "2FDC654D-0077-4E2A-BB25-475BE0E67136", "passed": true, "assertions": 23, "classification": "exact production handler with known type annotations removed; fake hooks and ports, not a native UI test", "realClipboardAccesses": 0, "realBrowserLaunches": 0, "realMailboxAccesses": 0},
+    {"file": "qa-reader-content-tests.ts", "runner": "scripting-ts run", "jobId": "564B695F-1989-46D4-B1A4-09D516D6A0D2", "passed": true, "assertions": 31},
+    {"file": "qa-reader-display-fix-tests.ts", "runner": "scripting-ts run", "jobId": "921295FC-9696-493E-B7C0-C2DB9F4B76B9", "passed": true, "assertions": 81},
+    {"file": "qa-image-mail-tests.ts", "runner": "scripting-ts run", "jobId": "DD9CAED6-EBB5-4F45-8652-EAC1130788CF", "passed": true, "assertions": 43},
+    {"file": "qa-swipe-feedback-tests.ts", "runner": "scripting-ts run", "jobId": "330CA407-5C66-4B46-AB87-9BF6C008BB05", "passed": true, "assertions": 38, "classification": "held synthetic IO, not native swipe FPS or real mail mutations"},
+    {"file": "qa-reading-upgrade-tests.ts", "runner": "scripting-ts run", "jobId": "3C2A8293-0EA7-482D-95BB-2F5A7CCB8969", "passed": true, "assertions": 65}
+  ],
+  "runtimeSuiteCount": 7,
+  "runtimeAssertionTotal": 424,
+  "runtimeEvidenceNotes": ["Latest successful result per suite only; earlier 123-assertion extraction runs are not added.", "Real IO zeros are declared by fixture design and results, not system-wide instrumentation.", "Unrelated regressions were run on unchanged source; final source mirror verifies their complete source snapshot."],
+  "staticSuites": [
+    {"file": "qa-smart-actions-contracts.py", "jobId": "76954F93-9317-41DA-9B50-FDB432D2854B", "passed": true, "checks": 54},
+    {"file": "qa-reader-navigation-contracts.py", "jobId": "FE464046-EC47-4888-861F-E0FC65A08A07", "passed": true, "checks": 55},
+    {"file": "qa-reader-layout-contracts.py", "jobId": "709AF889-030D-4104-B5A5-8E32E8E8DE71", "passed": true, "checks": 6},
+    {"file": "qa-reader-error-contracts.py", "jobId": "E22C9604-7BCA-4955-B1CF-2C3925469134", "passed": true, "checks": 35},
+    {"file": "qa-swipe-feedback-contracts.py", "jobId": "C29471F9-1993-4A6C-8CDD-4AF67C1116BC", "passed": true, "checks": 18}
+  ],
+  "staticSuiteCount": 5,
+  "staticCheckTotal": 168,
+  "pythonDiagnostics": {"file": "qa-smart-actions-contracts.py", "count": 0},
+  "negativeControls": [
+    {"case": "original static source contract still matching combined double-tap guard", "jobId": "5FA3F618-F966-4788-9B09-D190B4BB4FF5", "expectedFailure": true, "exitCode": 1, "message": "AssertionError: double tap guard"},
+    {"case": "archived fixture restoring only old finally isCurrent busy cleanup", "jobId": "D0669293-EB3C-4472-9F97-75B0BD4CB9CA", "expectedFailure": true, "exitCode": 1, "message": "copy: invalidation during action releases same-page busy", "productionSourceMutatedForControl": false}
+  ],
+  "typecheck": {
+    "originalProject": {"name": "Seek Mail", "result": "blocked", "reason": "Cannot read complete project: Documents/.npm-store/postal-mime/4.2.1 permission denied", "fullProjectPassClaimed": false},
+    "exactSourceMirror": {"name": "Seek Mail MailLite Typecheck", "allTsTsxSources": true, "fileCount": 137, "filePathFilterUsed": false, "diagnostics": 0, "packageMetadataCopied": false, "mirrorExecuted": false, "result": "complete-source-mirror-project-no-diagnostics", "archive": "Documents/scripting-agent/workspace/seek-mail-maillite-20261206/typecheck-project.final"}
+  },
+  "syntheticPreviews": [
+    {"file": "qa-smart-actions-preview.tsx", "props": {"appearance": "light", "kind": "both"}, "jobId": "1DAABA49-C55D-4442-BB54-008E34BC73F9", "rendered": true, "seconds": 6, "screenshotAttached": true, "inspection": "media text description only, not direct pixel inspection"},
+    {"file": "qa-smart-actions-preview.tsx", "props": {"appearance": "dark", "large": true, "kind": "both"}, "jobId": "60F2FC51-1E73-4770-AE70-843FDE21B797", "rendered": true, "seconds": 6, "screenshotAttached": false, "inspection": "mount-only"},
+    {"file": "qa-smart-actions-preview.tsx", "props": {"appearance": "light", "kind": "ordinary"}, "jobId": "ED956458-EE09-4668-83A5-6D769DB8BA5E", "rendered": true, "seconds": 6, "screenshotAttached": false, "inspection": "mount-only"}
+  ],
+  "previewBoundary": "Preview guards avoid mailbox/body IO, production body cache, device network probe, remote images, actual copy and browser launch. Imports/theme may read non-sensitive local display preferences; no preview storage access count is claimed.",
+  "independentReview": {"subagentId": "EDB923BA-CDF1-4E32-AF45-2A7DA1981D56", "finalPass": "read-only review of busy cleanup, forwarded boundaries, tests and contracts; no blocking finding", "notANativeEndToEndTest": true},
+  "cleanup": {
+    "strategy": "reversible move, no destructive deletion",
+    "temporaryProjectRemovedFromScripts": "Seek Mail MailLite Typecheck",
+    "priorArchive": "Documents/scripting-agent/workspace/seek-mail-maillite-20261206/typecheck-project.before-continuation",
+    "finalArchive": "Documents/scripting-agent/workspace/seek-mail-maillite-20261206/typecheck-project.final",
+    "unrelatedOldProjectLeftUntouched": "Seek Mail Action QA Temporary",
+    "accountsCachesKeychainOrStorageDeleted": false
+  },
+  "notExecuted": ["normal networked entry point", "real mailbox read or mutation", "real clipboard write or system expiry measurement", "real browser launch or verification/reset URL access", "native touch or VoiceOver end-to-end", "pixel-level screenshot acceptance", "FPS or Spark comparison"],
+  "knownLimits": ["Conservative rule-based extraction can miss or misidentify; not full browser CSS visibility analysis.", "Domain display and HTTPS filtering do not authenticate sender or guarantee link safety/expiry, DNS behavior or absence of target side effects.", "Full dependency-inclusive original-project TypeScript diagnostics remain blocked by permissions.", "Not all mail quoting/forwarding templates are recognized."],
+  "supplementalTestSha256": {
+    "qa-smart-actions-contracts.py": "90724a1f9400e422bf4a22b6c9b61025fbdb98f7ec6d63adaf927d26e9e75f4d",
+    "qa-smart-actions-ui-guards.js": "90d1836a62de18b8055955b721bfdd769060a050628ee33e143425c0b6408727"
+  },
+  "deliveryConsistency": {"verifier": "Documents/scripting-agent/workspace/seek-mail-maillite-20261206/verify_delivery.py", "jobId": "A92BC1B3-6567-4692-98DA-41665B94D1B4", "passed": true, "allTsTsxMirrorsByteIdentical": true, "totalsAndCleanupVerified": true},
+  "loadUpdate": "Close old Seek Mail views and run the formal project again; do not clear cache or rebind accounts."
+}

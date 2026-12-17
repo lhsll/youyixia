@@ -1,0 +1,50 @@
+// Source contracts and extracted material factory only; not pixel or native touch QA.
+const fs = require('fs')
+const path = require('path')
+const vm = require('vm')
+const ui = fs.readFileSync(path.join(__dirname, 'mail-chat-ui.tsx'), 'utf8')
+const header = fs.readFileSync(path.join(__dirname, 'mail-chat-header.tsx'), 'utf8')
+let checks = 0
+function check(value, label) { if (!value) throw new Error('FAIL: ' + label); checks++ }
+const toolbar = ui.slice(ui.indexOf('toolbar={<Toolbar>'), ui.indexOf('</Toolbar>}') + '</Toolbar>}'.length)
+check(toolbar.includes('<ToolbarItem placement="cancellationAction">'), 'close remains a native cancellation item')
+check(toolbar.includes('<ToolbarItemGroup placement="primaryAction">'), 'new/history use native logical glass grouping')
+check(!/background=|glassEffect=|<HStack|buttonStyle="plain"/.test(toolbar), 'toolbar has no opaque inner fill or nested material')
+check(toolbar.includes('task.current?.cancel(); dismiss()'), 'close still invalidates and cancels its task')
+for (const id of ['close', 'new', 'history']) check(toolbar.includes('seek-chat-' + id), 'native action identifier: ' + id)
+check((toolbar.match(/labelStyle="iconOnly"/g) || []).length === 3, 'toolbar controls use native icon-only button labels')
+check((toolbar.match(/disabled=\{busy \|\| executing\}/g) || []).length === 2 && toolbar.includes('disabled={executing}'), 'new/history block AI and writes; close stays available for AI but not while writing')
+check(ui.includes('navigationBarTitleDisplayMode="inline" safeAreaInset={{ top: { spacing: 0, content: <MailChatHeader'), 'header reserves the parent navigation safe area independently of scrolling')
+check(!/<ScrollView\s[^>]*safeAreaInset=/.test(ui), 'scroll-view inset cannot pull fixed header under navigation chrome')
+check(!ui.includes('navigationBarVisibility="hidden"'), 'system navigation remains responsible for title and safe area')
+check(ui.includes('settings={() => { void settings() }} selectFolder={selectFolder} selectDepth={selectDepth}'), 'header only delegates guarded actions')
+check(!/ignoresSafeArea|offset=|position=|blur=|shadow=/.test(header), 'no positional workaround, fake glass or ignored safe area')
+check(header.includes("shape: 'capsule' as const"), 'filter chrome uses a consistent capsule shape')
+check(header.includes('supportsGlass ? <GlassEffectContainer spacing={8}>{filters}</GlassEffectContainer> : filters'), 'old OS never instantiates glass container')
+check(header.includes("supportsGlass ? undefined : { style: spark.field"), 'opaque fallback only exists when glass is unsupported')
+check((header.match(/maxWidth: 'infinity', minHeight: 44/g) || []).length === 4, 'both menus and their labels fill flexible 44-point targets')
+check((header.match(/contentShape="capsule"/g) || []).length === 2, 'full visible filter labels participate in hit testing')
+check((header.match(/fixedSize=\{\{ horizontal: false, vertical: true \}\} lineLimit=\{2\}/g) || []).length === 2, 'filter text can wrap at larger Dynamic Type sizes')
+check((header.match(/menuIndicator="hidden"/g) || []).length === 2, 'menus do not duplicate custom chevrons')
+for (const id of ['header', 'scope', 'model', 'folder', 'depth']) check(header.includes('seek-chat-' + id), 'header accessibility identifier: ' + id)
+check(header.includes("['auto', 'inbox', 'archive', 'trash', 'all']"), 'all folder choices are preserved')
+for (const value of ['auto', 'recent', 'history']) check(header.includes("value: '" + value + "'"), 'depth option preserved: ' + value)
+check((header.match(/disabled=\{busy\}/g) || []).length === 3, 'model and both menus disable while busy')
+check(header.includes('accessibilityValue={MAIL_CHAT_FOLDER_LABELS[folder]}') && header.includes('accessibilityValue={depthLabel}'), 'screen readers receive current selection values')
+check(!/Storage\.|Keychain\.|FileManager\.|SQLite\.|fetch\(|loadLanguageAIConfig|Navigation\.present/.test(header), 'header has no persistence, model loads, mail/network IO or unguarded presentation')
+const start = header.indexOf('const supportsGlass ='), end = header.indexOf('export function MailChatHeader')
+check(start >= 0 && end > start, 'extract actual production material factory')
+const factory = header.slice(start, end).replace("let controlGlass: { glass: UIGlass; shape: 'capsule' } | undefined", 'let controlGlass').replace(/ as const/g, '')
+for (const version of ['17.7', '25.9', '26.0', '26.1', '27.0.1', '27.2']) {
+  let allocations = 0, interactions = 0
+  const context = vm.createContext({ Device: { systemVersion: version }, UIGlass: { regular() { allocations++; return { interactive() { interactions++; return this } } } } })
+  vm.runInContext(factory, context)
+  const first = vm.runInContext('headerGlass()', context), next = vm.runInContext('headerGlass()', context)
+  if (parseInt(version, 10) < 26) {
+    check(first === undefined && next === undefined && allocations === 0, 'legacy OS has no native material allocation: ' + version)
+  } else {
+    check(first === next && first.glass === next.glass && allocations === 1 && interactions === 1, 'one stable descriptor and interactive material per module: ' + version)
+    check(first.shape === 'capsule' && next.shape === 'capsule', 'stable capsule configuration: ' + version)
+  }
+}
+console.log(JSON.stringify({ suite: 'mail-chat-chrome-contracts', passed: checks, nativeTouchTests: false, pixelTests: false, liveMailReads: 0, liveModelCalls: 0, mutations: 0 }))

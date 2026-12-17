@@ -1,0 +1,18 @@
+{
+  "lockfileVersion" : 1,
+  "packages" : {
+    "postal-mime@4.2.1" : {
+      "dependencies" : {
+
+      },
+      "integrity" : "sha512-uFQnu6TPJe5IGzj3ZIjzAYCk7qnVYM3KFvo0JpRFftJKtxJcUSMgTaWsIXDakTKfN71fUULhjNNVbNonim5f0Q==",
+      "name" : "postal-mime",
+      "shasum" : "1cf03d799d28e4b44e223d43ed3b769eac4eb601",
+      "tarball" : "https://registry.npmjs.org/postal-mime/-/postal-mime-4.2.1.tgz",
+      "version" : "4.2.1"
+    }
+  },
+  "roots" : {
+    "postal-mime" : "4.2.1"
+  }
+}

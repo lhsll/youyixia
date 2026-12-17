@@ -1,0 +1,23 @@
+{
+  "feature": "read-only-mail-ai-assistant",
+  "date": "2026-12-07",
+  "offlineSuites": [
+    {"name": "qa-mail-chat-tests.ts", "passed": 58},
+    {"name": "qa-mail-chat-source-tests.ts", "passed": 26},
+    {"name": "qa-mail-chat-ui-guards.js", "passed": 28, "nativeTouchTests": false},
+    {"name": "qa-imap-list-tests.ts", "passed": 54},
+    {"name": "qa-mail-language-assistant-tests.ts", "passed": 379}
+  ],
+  "totalAssertions": 545,
+  "realModelCalls": 0,
+  "realMailReads": 0,
+  "productionConfigWrites": 0,
+  "mailboxMutations": 0,
+  "typecheck": {"originalProject": "blocked by existing postal-mime shared npm directory read permission", "exactDependencyMirrorFiles": 73, "byteIdentical": true, "diagnostics": 0, "fullOriginalProjectPassed": false},
+  "nativeMounts": ["light-empty-chat", "dark-xxxLarge-chat-with-synthetic-reference"],
+  "screenshots": false,
+  "visualFidelityVerified": false,
+  "keyboardTouchVoiceOverVerified": false,
+  "liveMailAndAIIntegrationVerified": false,
+  "independentReview": "ship scoped to stale-error propagation and server-fulltext-hit reservation fixes"
+}

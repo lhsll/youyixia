@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-07",
+  "feature": "BIMI exact-domain default-selector logo discovery, not message authentication",
+  "offline": {
+    "runtimeAssertions": 813,
+    "staticChecks": 66,
+    "suites": [
+      {"file":"qa-bimi-tests.ts","assertions":112,"job":"15CB40AF-C8C1-4BDA-B942-3A7442C754E3","passed":true},
+      {"file":"qa-bimi-adversarial-tests.ts","assertions":484,"gaps":[],"job":"6E055026-5D1D-439A-9FC2-EE34F6A51AC6","passed":true},
+      {"file":"qa-reading-upgrade-tests.ts","assertions":65,"job":"805B857D-667C-4DCA-BE3F-4B39EAB2D026","passed":true},
+      {"file":"qa-reader-display-fix-tests.ts","assertions":81,"job":"C3EBB6B7-5355-4DE2-BA09-78DBB03A32E0","passed":true},
+      {"file":"qa-spark-ui-tests.ts","assertions":71,"job":"27B67B6E-2467-4FC0-9512-FE949BD4F737","passed":true}
+    ],
+    "staticSuites": [
+      {"file":"qa-bimi-contracts.py","checks":60,"job":"A38FAD03-468B-4BEA-8047-C36284394A3E","passed":true},
+      {"file":"qa-reader-layout-contracts.py","checks":6,"job":"3FF5DACE-EA6B-48E4-BAEB-19014928C2A6","passed":true}
+    ],
+    "mailboxRequests":0,
+    "mailMutations":0,
+    "productionCacheWrites":0
+  },
+  "publicIntegration": {
+    "file":"qa-bimi-public-probe.ts",
+    "job":"DEF4EADE-9AC2-4A00-BD29-996D224AAB86",
+    "domain":"paypal.com",
+    "requests":4,
+    "stages":["dns","dns","dns","svg"],
+    "status":"logo",
+    "sanitizedSvgCharacters":845,
+    "certificatePublished":true,
+    "messageOrCertificateAuthenticationVerified":false,
+    "mailboxRequests":0,
+    "nativeStoreAccesses":0
+  },
+  "nativeSyntheticMounts": [
+    {"file":"qa-bimi-preview.tsx","variant":"light","job":"A8201373-2DEE-49A3-B37E-F7E5D46D9B0A","mounted":true,"screenshotGenerated":true,"visualCertification":false},
+    {"file":"qa-bimi-preview.tsx","variant":"dark xxxLarge","job":"E6044373-01AF-4EA0-AC94-9C9BA6A9C208","mounted":true},
+    {"file":"qa-bimi-preview.tsx","variant":"settings dark xxxLarge","job":"2F69D98C-9663-4FDF-BE04-6B9ED5FD3A30","mounted":true},
+    {"file":"qa-reader-display-preview.tsx","variant":"actual synthetic reader light","job":"976034C1-7CAD-4C62-A89A-8CACB5BC55C3","mounted":true},
+    {"file":"unified-ui.tsx","variant":"preview settings-reading","job":"FFBC3948-1E2D-45C3-A9DB-2BD96866E9B0","mounted":true}
+  ],
+  "typecheck": {
+    "originalProject":"blocked by existing shared postal-mime dependency directory read permission",
+    "mirrorFiles":199,
+    "mirrorDiagnostics":0,
+    "byteIdentical":true,
+    "excludesNpmMetadata":true,
+    "notEquivalentToOriginalProjectCheck":true,
+    "archive":"Documents/scripting-agent/workspace/seek-mail-bimi-20261207/typecheck-source",
+    "manifest":"bimi-typecheck-manifest.json"
+  },
+  "notVerified":["real mailbox end-to-end BIMI identity","DMARC/DKIM revalidation","VMC/CMC trust chain and logo binding","native background or cellular transition end-to-end","setting persistence across process restart","VoiceOver/touch/pixel-perfect layout","complete SVG Tiny PS interoperability","connection IP pinning against DNS rebinding"]
+}

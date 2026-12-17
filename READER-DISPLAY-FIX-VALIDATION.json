@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-29",
+  "phase": "code-complete-native-visual-verified-interactions-blocked-by-foreground-return",
+  "runtimeAssertions": 290,
+  "runtimeSuites": { "reader-display-fix": 81, "reading-upgrade": 65, "image-mail": 43, "rich-layout": 59, "reader-content": 31, "render-persistence": 11 },
+  "staticNavigationContracts": 55,
+  "typecheck": { "originalProject": "blocked by .npm-store/postal-mime/4.2.1 permission", "byteIdenticalSourceMirrorFiles": 114, "diagnostics": 0, "npmMetadataIncluded": false, "sha256": "8b22ec556c15421408a3850e651a10a3859a51b46f6a3ec1d950738406f81447" },
+  "native": { "previewUi": "historical initial WebView failure; not a rich-body pass", "foreground": "unlocked; rich body observed, later interaction reads returned chat/shell instead of reader", "screenPoints": [440,956], "verifiedRichBody": true, "verifiedRichBodyScope": "synthetic light and dark xxxLarge visual evidence; light rich body re-observed in continuation", "verifiedTextModeSwitch": false, "verifiedErrorRetryUi": false, "verifiedDetailsToggle": false, "verifiedGifPlayback": false, "verifiedQuoteToggle": false, "temporaryHost": "Seek Display Native QA 20261129", "temporaryHostArchived": true, "archive": "reader-display-native-qa-20261129/", "temporaryHostStillInScripts": false, "fixture": "qa-reader-display-preview.tsx", "fixtureRetry": "no-op; preview true and no renderContext; cannot verify real recovery", "phoneServicePort": 7787, "phoneServiceStopped": true, "followUpEvidence": "reader-display-native-followup-20261129.json" },
+  "continuation": { "date": "2026-11-29", "continuedSessionId": "D322C67B-8519-4771-98A6-02C0BE8FCCAA", "productionSourceChanged": false, "newRuntimeRun": { "suite": "reader-display-fix", "assertions": 81, "passed": true, "additionalCoverage": false }, "allHistoricalSuitesRerun": false, "sourceMirrorReverified": true, "sourceDigestUnchanged": true, "digestOrdering": "sorted pathlib.Path objects, component order" },
+  "liveMailboxAccesses": 0,
+  "liveImageRequests": 0,
+  "productionKeychainAccesses": 0,
+  "productionDatabaseAccesses": 0,
+  "modelCalls": 0,
+  "renderVersion": 3,
+  "pending": ["stable native text-mode round trip", "generic retry UI with observable offline recovery harness", "GIF, quote and details expand-collapse interaction"]
+}

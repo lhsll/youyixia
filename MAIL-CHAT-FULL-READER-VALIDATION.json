@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-07",
+  "feature": "mail-chat-full-body-reader",
+  "offlineSuiteResults": {
+    "mail-chat-source-offline": 87,
+    "mail-chat-offline": 80,
+    "mail-chat-folders": 81,
+    "reader-content": 31,
+    "reading-upgrade": 65,
+    "mail-chat-ui-actions-and-guards": 32,
+    "mail-chat-full-reader-actions-and-guards": 30,
+    "mail-chat-chrome-static-contracts": 44,
+    "reader-navigation-static-contracts": 55,
+    "reader-error-static-contracts": 35
+  },
+  "totalOfflineAssertionsAndStaticGuards": 540,
+  "typecheck": {
+    "localDependencyClosureFiles": 88,
+    "byteIdenticalSource": true,
+    "diagnostics": 0,
+    "npmGraphChecked": false,
+    "fullProductionProjectChecked": false,
+    "productionBlocker": "Existing postal-mime 4.2.1 npm-store sandbox read permission"
+  },
+  "nativeMounts": [
+    "complete-reader-light",
+    "complete-reader-dark-xxxLarge-failed",
+    "chat-filled-dark-xxxLarge"
+  ],
+  "screenshotVerification": "Indirect tool description only; not full visual acceptance",
+  "liveMailTests": false,
+  "liveModelTests": false,
+  "nativeTouchTests": false,
+  "attachmentListOrExportAdded": false,
+  "mailMutationsDuringTests": 0,
+  "productionConfigWritesDuringTests": 0
+}
